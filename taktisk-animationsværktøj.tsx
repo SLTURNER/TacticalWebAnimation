@@ -89,28 +89,28 @@ const DEFAULT_SCENARIO = {
     { id: "t6", type: "maal", label: "MÅLOMRÅDE", x: 680, y: 150, w: 190, h: 95, len: 0, vertical: false }
   ],
   units: [
-    { id: "df", name: "9", kind: "hq",
+    { id: "df", name: "9", kind: "blank", branch: "ingen", size: "none",
       path: [ { ph: 1, f: 0, x: 110, y: 430 }, { ph: 1, f: 10 / 12, x: 230, y: 430 }, { ph: 3, f: 0, x: 258, y: 430 }, { ph: 3, f: 6 / 8, x: 262, y: 395 } ],
       fire: { on: false, ph: 7, f: 0.025, target: null } },
-    { id: "h1", name: "1", kind: "grp",
+    { id: "h1", name: "1", kind: "grp", branch: "inf", size: "dot1",
       path: [ { ph: 1, f: 0, x: 170, y: 430 }, { ph: 1, f: 10 / 12, x: 290, y: 430 }, { ph: 5, f: 0, x: 290, y: 430 }, { ph: 5, f: 6 / 10, x: 295, y: 425 } ],
       fire: { on: true, ph: 7, f: 0.025, target: "e1" } },
-    { id: "h2", name: "2", kind: "grp",
+    { id: "h2", name: "2", kind: "grp", branch: "inf", size: "dot1",
       path: [ { ph: 1, f: 0, x: 45, y: 430 }, { ph: 1, f: 10 / 12, x: 165, y: 430 }, { ph: 5, f: 0, x: 226, y: 430 }, { ph: 5, f: 7 / 10, x: 285, y: 465 } ],
       fire: { on: true, ph: 7, f: 0.025, target: "e4" } },
-    { id: "h3", name: "3", kind: "grp",
+    { id: "h3", name: "3", kind: "grp", branch: "inf", size: "dot1",
       path: [ { ph: 1, f: 0, x: -20, y: 430 }, { ph: 1, f: 10 / 12, x: 100, y: 430 }, { ph: 5, f: 0, x: 194, y: 430 }, { ph: 5, f: 8 / 10, x: 295, y: 515 } ],
       fire: { on: true, ph: 7, f: 0.025, target: "g2" } }
   ],
   enemies: [
-    { id: "e1", kind: "soldat", x: 715, y: 192, die: { ph: 7, f: 0.8 / 12 } },
-    { id: "e2", kind: "soldat", x: 730, y: 186, die: { ph: 7, f: 1.0 / 12 } },
-    { id: "e3", kind: "soldat", x: 745, y: 186, die: { ph: 7, f: 1.3 / 12 } },
-    { id: "e4", kind: "soldat", x: 775, y: 194, die: { ph: 7, f: 1.8 / 12 } },
-    { id: "e5", kind: "soldat", x: 790, y: 194, die: { ph: 7, f: 2.0 / 12 } },
-    { id: "e6", kind: "soldat", x: 805, y: 188, die: { ph: 7, f: 2.3 / 12 } },
-    { id: "g1", kind: "gruppe", x: 745, y: 196, die: { ph: 7, f: 1.8 / 12 } },
-    { id: "g2", kind: "gruppe", x: 835, y: 196, die: { ph: 7, f: 3.3 / 12 } }
+    { id: "e1", kind: "soldat", x: 715, y: 192, die: { ph: 7, f: 0.8 / 12 }, size: "none" },
+    { id: "e2", kind: "soldat", x: 730, y: 186, die: { ph: 7, f: 1.0 / 12 }, size: "none" },
+    { id: "e3", kind: "soldat", x: 745, y: 186, die: { ph: 7, f: 1.3 / 12 }, size: "none" },
+    { id: "e4", kind: "soldat", x: 775, y: 194, die: { ph: 7, f: 1.8 / 12 }, size: "none" },
+    { id: "e5", kind: "soldat", x: 790, y: 194, die: { ph: 7, f: 2.0 / 12 }, size: "none" },
+    { id: "e6", kind: "soldat", x: 805, y: 188, die: { ph: 7, f: 2.3 / 12 }, size: "none" },
+    { id: "g1", kind: "gruppe", x: 745, y: 196, die: { ph: 7, f: 1.8 / 12 }, branch: "inf", size: "o" },
+    { id: "g2", kind: "gruppe", x: 835, y: 196, die: { ph: 7, f: 3.3 / 12 }, branch: "inf", size: "o" }
   ],
   messages: [
     { id: "m1", ph: 2, off: 0, unitId: "h1", text: "9-0, 1, Føling føling, vent slut.", dur: 6 },
@@ -126,6 +126,55 @@ const DEFAULT_SCENARIO = {
     { id: "m11", ph: 7, off: 0, unitId: "df", text: "1 iværksætter", dur: 2 }
   ]
 };
+
+// Tomt scenario til "Nulstil"
+const EMPTY_SCENARIO = {
+  title: "Ny animation",
+  phases: [ { id: 1, title: "Trin 1", dur: 10, points: [] } ],
+  terrain: [],
+  units: [],
+  enemies: [],
+  messages: []
+};
+
+// Våbenarter (troppetegnets indre symbol) – klar til udvidelse
+const BRANCHES = [
+  { v: "ingen", label: "Ingen" },
+  { v: "inf", label: "Infanteri (kryds)" },
+  { v: "opklaring", label: "Opklaring" },
+  { v: "kampvogne", label: "Kampvogne" },
+  { v: "mekInf", label: "Mekaniseret infanteri" },
+  { v: "pansretInf", label: "Pansret infanteri" }
+];
+
+// Størrelsesmærker over troppetegnet
+const SIZES = [
+  { v: "none", label: "Ingen" },
+  { v: "o", label: "Ø" },
+  { v: "dot1", label: "Prik (•)" },
+  { v: "dot2", label: "To prikker (• •)" },
+  { v: "dot3", label: "Tre prikker (• • •)" },
+  { v: "line1", label: "Streg (|)" },
+  { v: "line2", label: "To streger (| |)" }
+];
+
+// Gør gamle gemte scenarier kompatible med det nye signatursystem
+function normalizeScenario(sc) {
+  return {
+    ...sc,
+    units: (sc.units || []).map((u) => ({
+      ...u,
+      kind: u.kind === "hq" ? "blank" : (u.kind || "grp"),
+      branch: u.branch || (u.kind === "grp" ? "inf" : "ingen"),
+      size: u.size || (u.kind === "grp" ? "dot1" : "none")
+    })),
+    enemies: (sc.enemies || []).map((e) => ({
+      ...e,
+      branch: e.branch || "inf",
+      size: e.size || (e.kind === "gruppe" ? "o" : "none")
+    }))
+  };
+}
 
 // =====================================================================
 //  EKSPORT: generer selvstændig HTML-fil
@@ -148,6 +197,31 @@ function fireAt(u){ var p=PH(u.fire.ph); return p.start+u.fire.f*(p.end-p.start)
 var NS='http://www.w3.org/2000/svg';
 function el(tag,attrs,parent){ var e=document.createElementNS(NS,tag); for(var k in attrs){ e.setAttribute(k,attrs[k]); } (parent||stage).appendChild(e); return e; }
 function txt(x,y,s,attrs,parent){ var a={x:x,y:y}; for(var k in attrs){ a[k]=attrs[k]; } var e=el('text',a,parent); e.textContent=s; return e; }
+// Våbenartssymbol inde i troppetegnet (i sidekoordinater)
+function drawBranch(parent,x,y,hw,hh,branch,color){
+  if(!branch||branch==='ingen') return;
+  if(branch==='inf'||branch==='mekInf'||branch==='pansretInf'){
+    el('line',{x1:x-hw,y1:y-hh,x2:x+hw,y2:y+hh,stroke:color,'stroke-width':2.2},parent);
+    el('line',{x1:x+hw,y1:y-hh,x2:x-hw,y2:y+hh,stroke:color,'stroke-width':2.2},parent);
+  }
+  if(branch==='opklaring'){ el('line',{x1:x-hw,y1:y+hh,x2:x+hw,y2:y-hh,stroke:color,'stroke-width':2.2},parent); }
+  if(branch==='kampvogne'||branch==='mekInf'||branch==='pansretInf'){
+    el('ellipse',{cx:x,cy:y,rx:hw*0.62,ry:hh*0.58,fill:'none',stroke:color,'stroke-width':2},parent);
+  }
+}
+// Størrelsesmærke over troppetegnet (yTop = troppetegnets øverste kant)
+function drawSize(parent,kind,x,yTop,color){
+  if(!kind||kind==='none') return;
+  if(kind==='o'){ txt(x,yTop-5,'Ø',{'text-anchor':'middle','font-size':14,'font-weight':700,fill:color},parent); return; }
+  var dy=yTop-8;
+  function dot(cx){ el('circle',{cx:cx,cy:dy,r:2.6,fill:color},parent); }
+  function bar(cx){ el('line',{x1:cx,y1:yTop-20,x2:cx,y2:yTop-8,stroke:color,'stroke-width':2},parent); }
+  if(kind==='dot1') dot(x);
+  if(kind==='dot2'){ dot(x-5); dot(x+5); }
+  if(kind==='dot3'){ dot(x-9); dot(x); dot(x+9); }
+  if(kind==='line1') bar(x);
+  if(kind==='line2'){ bar(x-4); bar(x+4); }
+}
 function unitById(id){ for(var i=0;i<S.units.length;i++){ if(S.units[i].id===id) return S.units[i]; } return null; }
 function enemyById(id){ for(var i=0;i<S.enemies.length;i++){ if(S.enemies[i].id===id) return S.enemies[i]; } return null; }
 
@@ -170,14 +244,15 @@ S.units.forEach(function(u){ if(u.fire&&u.fire.on&&u.fire.target){ var l=el('lin
 var enemyEls = [];
 S.enemies.forEach(function(e){
   var g=el('g',{});
-  if(e.kind==='gruppe'){ var inner=el('g',{transform:'rotate(45 '+e.x+' '+e.y+')'},g);
-    el('rect',{x:e.x-12.5,y:e.y-12.5,width:25,height:25,fill:'#fecaca',stroke:'#b91c1c','stroke-width':2},inner);
-    el('line',{x1:e.x-8,y1:e.y-8,x2:e.x+8,y2:e.y+8,stroke:'#b91c1c','stroke-width':2.5},inner);
-    el('line',{x1:e.x+8,y1:e.y-8,x2:e.x-8,y2:e.y+8,stroke:'#b91c1c','stroke-width':2.5},inner);
-    txt(e.x,e.y-20,'Ø',{'font-size':14,'font-weight':700,fill:'#b91c1c','text-anchor':'middle'},g);
+  if(e.kind==='gruppe'){
+    var inner=el('rect',{x:e.x-12.5,y:e.y-12.5,width:25,height:25,fill:'#fee2e2',stroke:'#b91c1c','stroke-width':2,transform:'rotate(45 '+e.x+' '+e.y+')'},g);
+    // våbenartssymbol tegnes i sidekoordinater (krydset står roteret 45° i forhold til rammen)
+    drawBranch(g,e.x,e.y,12.5,12.5,e.branch||'inf','#b91c1c');
+    drawSize(g,e.size||'o',e.x,e.y-18,'#b91c1c');
   } else {
     el('circle',{cx:e.x,cy:e.y-11,r:4.5,fill:'#b91c1c'},g);
     el('rect',{x:e.x-5,y:e.y-7,width:10,height:13,rx:3,fill:'#b91c1c'},g);
+    drawSize(g,e.size||'none',e.x,e.y-16,'#b91c1c');
   }
   enemyEls.push({e:e,g:g});
 });
@@ -186,9 +261,7 @@ S.enemies.forEach(function(e){
 var unitEls = [];
 S.units.forEach(function(u){
   var g=el('g',{});
-  var body=el('g',{},g);
-  el('rect',{x:0,y:0,width:0,height:0},body); // pladsholder
-  unitEls.push({u:u,g:g,body:body});
+  unitEls.push({u:u,g:g});
 });
 
 // ---- beskeder (bobler) ----
@@ -220,13 +293,13 @@ var t=0, playing=true, last=performance.now(), curPhase=-1;
 function render(){
   // enheder
   unitEls.forEach(function(ue){
-    var p=uPos(ue.u,t), g=ue.g.firstChild?null:null;
-    while(ue.g.firstChild) ue.g.removeChild(ue.g.firstChild);
-    var b=document.createElementNS(NS,'g'); ue.g.appendChild(b);
-    if(ue.u.kind==='hq'){ el('line',{x1:p.x+18,y1:p.y-11,x2:p.x+18,y2:p.y-30,stroke:'#172554','stroke-width':2},b); el('rect',{x:p.x+18,y:p.y-30,width:12,height:8,fill:'#1e40af'},b); }
-    el('rect',{x:p.x-18,y:p.y-11,width:36,height:22,rx:3,fill:'#1e40af',stroke:'#172554','stroke-width':1.5},b);
-    if(ue.u.kind!=='hq') el('circle',{cx:p.x,cy:p.y-19,r:4,fill:'#1d4ed8'},b);
-    txt(p.x,p.y+4,ue.u.name,{'font-size':13,'font-weight':700,fill:'#ffffff','text-anchor':'middle'},b);
+    var u=ue.u, p=uPos(u,t), g=ue.g;
+    while(g.firstChild) g.removeChild(g.firstChild);
+    if(u.kind==='ksn'){ el('line',{x1:p.x+18,y1:p.y+11,x2:p.x+18,y2:p.y+111,stroke:'#1e40af','stroke-width':2},g); }
+    el('rect',{x:p.x-18,y:p.y-11,width:36,height:22,rx:2,fill:'#dbeafe',stroke:'#1e40af','stroke-width':2},g);
+    drawBranch(g,p.x,p.y,18,11,u.branch||(u.kind==='grp'?'inf':'ingen'),'#1e40af');
+    drawSize(g,u.size||(u.kind==='grp'?'dot1':'none'),p.x,p.y-11,'#1e40af');
+    if(u.name){ var tx=el('text',{x:p.x-22,y:p.y+15,'text-anchor':'end','font-size':13,'font-weight':700,fill:'#1e40af'},g); tx.textContent=u.name; }
   });
   // fjenden
   enemyEls.forEach(function(ee){ ee.g.setAttribute('opacity', t<dieAt(ee.e)?1:0.25); });
@@ -415,34 +488,69 @@ function TerrainNode({ it, sel, onDown }) {
   );
 }
 
+// Våbenartssymbol inde i troppetegnet (sidekoordinater, center x/y, halv bredde/højde)
+function BranchSymbol({ x, y, hw, hh, branch, color }) {
+  if (!branch || branch === "ingen") return null;
+  const inf = branch === "inf" || branch === "mekInf" || branch === "pansretInf";
+  return (
+    <g pointerEvents="none">
+      {inf && <line x1={x - hw} y1={y - hh} x2={x + hw} y2={y + hh} stroke={color} strokeWidth="2.2" />}
+      {inf && <line x1={x + hw} y1={y - hh} x2={x - hw} y2={y + hh} stroke={color} strokeWidth="2.2" />}
+      {branch === "opklaring" && <line x1={x - hw} y1={y + hh} x2={x + hw} y2={y - hh} stroke={color} strokeWidth="2.2" />}
+      {(branch === "kampvogne" || branch === "mekInf" || branch === "pansretInf") && <ellipse cx={x} cy={y} rx={hw * 0.62} ry={hh * 0.58} fill="none" stroke={color} strokeWidth="2" />}
+    </g>
+  );
+}
+
+// Størrelsesmærke over troppetegnet (yTop = troppetegnets øverste kant)
+function SizeMark({ kind, x, yTop, color }) {
+  if (!kind || kind === "none") return null;
+  const dotY = yTop - 8;
+  const dot = (dx) => <circle cx={x + dx} cy={dotY} r="2.6" fill={color} />;
+  const bar = (dx) => <line x1={x + dx} y1={yTop - 20} x2={x + dx} y2={yTop - 8} stroke={color} strokeWidth="2" />;
+  return (
+    <g pointerEvents="none">
+      {kind === "o" && <text x={x} y={yTop - 5} textAnchor="middle" fontSize="14" fontWeight="700" fill={color}>Ø</text>}
+      {kind === "dot1" && dot(0)}
+      {kind === "dot2" && <g>{dot(-5)}{dot(5)}</g>}
+      {kind === "dot3" && <g>{dot(-9)}{dot(0)}{dot(9)}</g>}
+      {kind === "line1" && bar(0)}
+      {kind === "line2" && <g>{bar(-4)}{bar(4)}</g>}
+    </g>
+  );
+}
+
 function UnitNode({ u, p, sel, onDown }) {
+  const stroke = sel ? "#f59e0b" : "#1e40af";
+  const branch = u.branch || (u.kind === "grp" ? "inf" : "ingen");
+  const size = u.size || (u.kind === "grp" ? "dot1" : "none");
   return (
     <g onPointerDown={(e) => onDown(e, "unit", u.id)} style={{ cursor: "grab" }}>
-      {u.kind === "hq" && <line x1={p.x + 18} y1={p.y - 11} x2={p.x + 18} y2={p.y - 30} stroke="#172554" strokeWidth="2" />}
-      {u.kind === "hq" && <rect x={p.x + 18} y={p.y - 30} width="12" height="8" fill="#1e40af" />}
-      <rect x={p.x - 18} y={p.y - 11} width="36" height="22" rx="3" fill="#1e40af" stroke={sel ? "#f59e0b" : "#172554"} strokeWidth={sel ? 3 : 1.5} />
-      {u.kind !== "hq" && <circle cx={p.x} cy={p.y - 19} r="4" fill="#1d4ed8" />}
-      <text x={p.x} y={p.y + 4} textAnchor="middle" fontSize="13" fontWeight="700" fill="#ffffff">{u.name}</text>
+      {u.kind === "ksn" && <line x1={p.x + 18} y1={p.y + 11} x2={p.x + 18} y2={p.y + 111} stroke={stroke} strokeWidth="2" />}
+      <rect x={p.x - 18} y={p.y - 11} width="36" height="22" rx="2" fill="#dbeafe" stroke={stroke} strokeWidth={sel ? 3 : 2} />
+      <BranchSymbol x={p.x} y={p.y} hw={18} hh={11} branch={branch} color="#1e40af" />
+      <SizeMark kind={size} x={p.x} yTop={p.y - 11} color="#1e40af" />
+      {u.name && <text x={p.x - 22} y={p.y + 15} textAnchor="end" fontSize="13" fontWeight="700" fill="#1e40af">{u.name}</text>}
     </g>
   );
 }
 
 function EnemyNode({ e, alive, sel, onDown }) {
+  const stroke = sel ? "#f59e0b" : "#b91c1c";
   return (
     <g onPointerDown={(e2) => onDown(e2, "enemy", e.id)} style={{ cursor: "grab" }} opacity={alive ? 1 : 0.25}>
       {e.kind === "gruppe" ? (
         <g>
-          <g transform={`rotate(45 ${e.x} ${e.y})`}>
-            <rect x={e.x - 12.5} y={e.y - 12.5} width="25" height="25" fill="#fecaca" stroke={sel ? "#f59e0b" : "#b91c1c"} strokeWidth={sel ? 3 : 2} />
-            <line x1={e.x - 8} y1={e.y - 8} x2={e.x + 8} y2={e.y + 8} stroke="#b91c1c" strokeWidth="2.5" />
-            <line x1={e.x + 8} y1={e.y - 8} x2={e.x - 8} y2={e.y + 8} stroke="#b91c1c" strokeWidth="2.5" />
-          </g>
-          <text x={e.x} y={e.y - 20} fontSize="14" fontWeight="700" fill="#b91c1c" textAnchor="middle">Ø</text>
+          <rect x={e.x - 12.5} y={e.y - 12.5} width="25" height="25" fill="#fee2e2" stroke={stroke} strokeWidth={sel ? 3 : 2} transform={`rotate(45 ${e.x} ${e.y})`} />
+          {/* krydset står roteret 45° i forhold til troppetegnets ramme */}
+          <BranchSymbol x={e.x} y={e.y} hw={12.5} hh={12.5} branch={e.branch || "inf"} color="#b91c1c" />
+          <SizeMark kind={e.size || "o"} x={e.x} yTop={e.y - 18} color="#b91c1c" />
         </g>
       ) : (
         <g>
           <circle cx={e.x} cy={e.y - 11} r="4.5" fill={sel ? "#f59e0b" : "#b91c1c"} />
           <rect x={e.x - 5} y={e.y - 7} width="10" height="13" rx="3" fill={sel ? "#f59e0b" : "#b91c1c"} />
+          <SizeMark kind={e.size || "none"} x={e.x} yTop={e.y - 16} color="#b91c1c" />
         </g>
       )}
     </g>
@@ -623,7 +731,16 @@ export default function App() {
 
   // ---------- nye elementer ----------
   function addUnit(kind) {
-    const u = { id: "u" + uuid().slice(0, 6), name: String(sc.units.filter((x) => x.kind !== "hq").length + 1), kind, path: [{ ph: 1, f: 0, x: 480, y: 300 }], fire: { on: false, ph: times.length, f: 0, target: null } };
+    const n = sc.units.filter((x) => x.kind === "grp").length + 1;
+    const u = {
+      id: "u" + uuid().slice(0, 6),
+      name: kind === "grp" ? String(n) : "",
+      kind,
+      branch: kind === "grp" ? "inf" : "ingen",
+      size: kind === "grp" ? "dot1" : "none",
+      path: [{ ph: 1, f: 0, x: 480, y: 300 }],
+      fire: { on: false, ph: times.length, f: 0, target: null }
+    };
     upd((s) => ({ ...s, units: [...s.units, u] }));
     setSel({ kind: "unit", id: u.id });
   }
@@ -665,7 +782,7 @@ export default function App() {
   }
   function loadJson(file) {
     const r = new FileReader();
-    r.onload = () => { try { setSc(JSON.parse(r.result)); setSel(null); setT(0); } catch (e) { alert("Kunne ikke læse filen: " + e.message); } };
+    r.onload = () => { try { setSc(normalizeScenario(JSON.parse(r.result))); setSel(null); setT(0); } catch (e) { alert("Kunne ikke læse filen: " + e.message); } };
     r.readAsText(file);
   }
   function downloadHtml() {
@@ -698,6 +815,7 @@ export default function App() {
         <input value={sc.title} onChange={(e) => upd((s) => ({ ...s, title: e.target.value }))}
           className="w-72 rounded border border-slate-600 bg-slate-800 px-2 py-1 text-sm" />
         <div className="ml-auto flex gap-2">
+          <button className={addBtn} onClick={() => { if (window.confirm("Nulstil scenariet? Alt indhold slettes.")) { setSc(EMPTY_SCENARIO); setSel(null); setT(0); setPlaying(false); } }}>Nulstil</button>
           <button className={addBtn} onClick={() => fileRef.current.click()}>Hent scenario (.json)</button>
           <button className={addBtn} onClick={downloadJson}>Gem scenario</button>
           <button className="rounded bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-blue-500" onClick={() => setExportOpen(true)}>Eksportér hjemmeside</button>
@@ -711,8 +829,9 @@ export default function App() {
           <div>
             <div className="mb-1 text-xs font-bold uppercase tracking-wide text-slate-400">Tilføj egne enheder</div>
             <div className="flex flex-wrap gap-1.5">
-              <button className={toolBtn} onClick={() => addUnit("grp")}>+ GRP</button>
-              <button className={toolBtn} onClick={() => addUnit("hq")}>+ DF / stab</button>
+              <button className={toolBtn} onClick={() => addUnit("grp")}>+ Signatur (GRP)</button>
+              <button className={toolBtn} onClick={() => addUnit("blank")}>+ (blank)</button>
+              <button className={toolBtn} onClick={() => addUnit("ksn")}>+ KSN</button>
             </div>
             <div className="mb-1 mt-3 text-xs font-bold uppercase tracking-wide text-slate-400">Tilføj fjenden</div>
             <div className="flex flex-wrap gap-1.5">
@@ -746,8 +865,21 @@ export default function App() {
                 <label className="block text-xs text-slate-400">Type
                   <select value={selUnit.kind} onChange={(e) => updateUnit(selUnit.id, { kind: e.target.value })}
                     className="mt-0.5 w-full rounded border border-slate-600 bg-slate-800 px-2 py-1 text-sm text-slate-100">
-                    <option value="grp">Gruppe (GRP)</option>
-                    <option value="hq">Delingsfører / stab</option>
+                    <option value="grp">Signatur (GRP)</option>
+                    <option value="blank">(blank)</option>
+                    <option value="ksn">KSN (stab)</option>
+                  </select>
+                </label>
+                <label className="block text-xs text-slate-400">Våbenart (symbol i troppetegnet)
+                  <select value={selUnit.branch || "ingen"} onChange={(e) => updateUnit(selUnit.id, { branch: e.target.value })}
+                    className="mt-0.5 w-full rounded border border-slate-600 bg-slate-800 px-2 py-1 text-sm text-slate-100">
+                    {BRANCHES.map((b) => <option key={b.v} value={b.v}>{b.label}</option>)}
+                  </select>
+                </label>
+                <label className="block text-xs text-slate-400">Størrelse (mærke over tegnet)
+                  <select value={selUnit.size || "none"} onChange={(e) => updateUnit(selUnit.id, { size: e.target.value })}
+                    className="mt-0.5 w-full rounded border border-slate-600 bg-slate-800 px-2 py-1 text-sm text-slate-100">
+                    {SIZES.map((s) => <option key={s.v} value={s.v}>{s.label}</option>)}
                   </select>
                 </label>
                 <div className="rounded border border-slate-600 p-2">
@@ -798,6 +930,20 @@ export default function App() {
                 <div className="font-bold text-red-300">Fjendtlig {selEnemy.kind === "gruppe" ? "gruppe" : "soldat"}</div>
                 <Num label="x" value={selEnemy.x} onChange={(v) => updateEnemy(selEnemy.id, { x: v })} />
                 <Num label="y" value={selEnemy.y} onChange={(v) => updateEnemy(selEnemy.id, { y: v })} />
+                {selEnemy.kind === "gruppe" && (
+                  <label className="block text-xs text-slate-400">Våbenart (symbol i troppetegnet)
+                    <select value={selEnemy.branch || "inf"} onChange={(e) => updateEnemy(selEnemy.id, { branch: e.target.value })}
+                      className="mt-0.5 w-full rounded border border-slate-600 bg-slate-800 px-2 py-1 text-sm text-slate-100">
+                      {BRANCHES.map((b) => <option key={b.v} value={b.v}>{b.label}</option>)}
+                    </select>
+                  </label>
+                )}
+                <label className="block text-xs text-slate-400">Størrelse (mærke over tegnet)
+                  <select value={selEnemy.size || "none"} onChange={(e) => updateEnemy(selEnemy.id, { size: e.target.value })}
+                    className="mt-0.5 w-full rounded border border-slate-600 bg-slate-800 px-2 py-1 text-sm text-slate-100">
+                    {SIZES.map((s) => <option key={s.v} value={s.v}>{s.label}</option>)}
+                  </select>
+                </label>
                 <PhaseSelect label="Slås ned i trin" value={selEnemy.die.ph} phases={sc.phases} onChange={(v) => updateEnemy(selEnemy.id, { die: { ...selEnemy.die, ph: v } })} />
                 <Num label="Andel inde i trinnet (0-1)" step={0.01} min={0} max={1} value={selEnemy.die.f} onChange={(v) => updateEnemy(selEnemy.id, { die: { ...selEnemy.die, f: v } })} />
                 <button className="w-full rounded bg-red-600/80 px-2 py-1 text-xs hover:bg-red-600" onClick={delSelected}>Slet</button>
@@ -835,7 +981,7 @@ export default function App() {
                 <label className="block text-xs text-slate-400">Fra enhed
                   <select value={selMsg.unitId} onChange={(e) => updateMsg(selMsg.id, { unitId: e.target.value })}
                     className="mt-0.5 w-full rounded border border-slate-600 bg-slate-800 px-2 py-1 text-sm text-slate-100">
-                    {sc.units.map((u) => <option key={u.id} value={u.id}>{u.name} ({u.kind === "hq" ? "DF" : "GRP"})</option>)}
+                    {sc.units.map((u) => <option key={u.id} value={u.id}>{u.name || "(uden navn)"} ({u.kind === "ksn" ? "KSN" : u.kind === "blank" ? "blank" : "Signatur"})</option>)}
                   </select>
                 </label>
                 <PhaseSelect label="Vis i trin" value={selMsg.ph} phases={sc.phases} onChange={(v) => updateMsg(selMsg.id, { ph: v })} />
