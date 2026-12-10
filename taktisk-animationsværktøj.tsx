@@ -140,7 +140,7 @@ const EMPTY_SCENARIO = {
 // Våbenarter (troppetegnets indre symbol) – klar til udvidelse
 const BRANCHES = [
   { v: "ingen", label: "Ingen" },
-  { v: "inf", label: "Infanteri (kryds)" },
+  { v: "inf", label: "Infanteri" },
   { v: "opklaring", label: "Opklaring" },
   { v: "kampvogne", label: "Kampvogne" },
   { v: "mekInf", label: "Mekaniseret infanteri" },
@@ -150,12 +150,12 @@ const BRANCHES = [
 // Størrelsesmærker over troppetegnet
 const SIZES = [
   { v: "none", label: "Ingen" },
-  { v: "o", label: "Ø" },
-  { v: "dot1", label: "Prik (•)" },
-  { v: "dot2", label: "To prikker (• •)" },
-  { v: "dot3", label: "Tre prikker (• • •)" },
-  { v: "line1", label: "Streg (|)" },
-  { v: "line2", label: "To streger (| |)" }
+  { v: "o", label: "Hold (Ø)" },
+  { v: "dot1", label: "Gruppe (•)" },
+  { v: "dot2", label: "Sektion (• •)" },
+  { v: "dot3", label: "Deling (• • •)" },
+  { v: "line1", label: "Underafdeling (|)" },
+  { v: "line2", label: "Bataljon (| |)" }
 ];
 
 // Gør gamle gemte scenarier kompatible med det nye signatursystem
@@ -497,7 +497,7 @@ function BranchSymbol({ x, y, hw, hh, branch, color }) {
       {inf && <line x1={x - hw} y1={y - hh} x2={x + hw} y2={y + hh} stroke={color} strokeWidth="2.2" />}
       {inf && <line x1={x + hw} y1={y - hh} x2={x - hw} y2={y + hh} stroke={color} strokeWidth="2.2" />}
       {branch === "opklaring" && <line x1={x - hw} y1={y + hh} x2={x + hw} y2={y - hh} stroke={color} strokeWidth="2.2" />}
-      {(branch === "kampvogne" || branch === "mekInf" || branch === "pansretInf") && <ellipse cx={x} cy={y} rx={hw * 0.62} ry={hh * 0.58} fill="none" stroke={color} strokeWidth="2" />}
+      {(branch === "kampvogne" || branch === "mekInf" || branch === "pansretInf") && <ellipse cx={x} cy={y} rx={hw * 0.8} ry={hh * 0.5} fill="none" stroke={color} strokeWidth="2" />}
     </g>
   );
 }
@@ -543,12 +543,12 @@ function EnemyNode({ e, alive, sel, onDown }) {
         <g>
           <rect x={e.x - 12.5} y={e.y - 12.5} width="25" height="25" fill="#fee2e2" stroke={stroke} strokeWidth={sel ? 3 : 2} transform={`rotate(45 ${e.x} ${e.y})`} />
           {/* krydset står roteret 45° i forhold til troppetegnets ramme */}
-          <BranchSymbol x={e.x} y={e.y} hw={12.5} hh={12.5} branch={e.branch || "inf"} color="#b91c1c" />
+          <BranchSymbol x={e.x} y={e.y} hw={9} hh={9} branch={e.branch || "inf"} color="#b91c1c" />
           <SizeMark kind={e.size || "o"} x={e.x} yTop={e.y - 18} color="#b91c1c" />
         </g>
       ) : (
         <g>
-          <circle cx={e.x} cy={e.y - 11} r="4.5" fill={sel ? "#f59e0b" : "#b91c1c"} />
+          <ellipse cx={e.x} cy={e.y - 11} rx="4.5" ry="4.5" fill={sel ? "#f59e0b" : "#b91c1c"} />
           <rect x={e.x - 5} y={e.y - 7} width="10" height="13" rx="3" fill={sel ? "#f59e0b" : "#b91c1c"} />
           <SizeMark kind={e.size || "none"} x={e.x} yTop={e.y - 16} color="#b91c1c" />
         </g>
