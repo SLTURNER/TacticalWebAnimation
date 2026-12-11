@@ -901,7 +901,11 @@ export default function App() {
                   )}
                 </div>
                 <div className="rounded border border-slate-600 p-2">
-                  <div className="mb-1 text-xs font-bold text-slate-300">Bevægevej (vejpunkter)</div>
+                  <div className="mb-1 flex items-center justify-between gap-1">
+                    <div className="text-xs font-bold text-slate-300">Bevægevej (vejpunkter)</div>
+                    <button className={addBtn} title="Tilføj bevægelsestrin"
+                      onClick={() => updateUnit(selUnit.id, { path: [...selUnit.path, { ph: Math.max(1, curPhase + 1), f: 0, x: selUnit.path.length ? selUnit.path[selUnit.path.length - 1].x : 500, y: selUnit.path.length ? selUnit.path[selUnit.path.length - 1].y : 300 }] })}>+ Bevægelsestrin</button>
+                  </div>
                   {selUnit.path.map((w, i) => (
                     <div key={i} className="mb-1 flex items-end gap-1">
                       <select value={w.ph} onChange={(e) => updateUnit(selUnit.id, { path: selUnit.path.map((x, j) => j === i ? { ...x, ph: parseInt(e.target.value) } : x) })}
@@ -1040,7 +1044,10 @@ export default function App() {
 
         {/* Højre: faser */}
         <div className="w-full max-w-xs shrink-0 space-y-2 border-l border-slate-700 p-3">
-          <div className="text-xs font-bold uppercase tracking-wide text-slate-400">Faser (trin)</div>
+          <div className="sticky top-0 z-10 -mx-3 bg-slate-900 px-3 pb-2">
+            <div className="text-xs font-bold uppercase tracking-wide text-slate-400">Faser (trin)</div>
+            <button className={toolBtn + " mt-1 w-full"} onClick={addPhase}>+ Tilføj fase</button>
+          </div>
           <div className="text-[11px] text-slate-500">Varigheder styrer alt: hver fase starter, hvor den forrige slutter, og alle bevægelser, ild og beskeder følger automatisk med.</div>
           {sc.phases.map((p, i) => (
             <div key={p.id} className="rounded-lg border border-slate-700 bg-slate-800/60 p-2">
@@ -1066,7 +1073,6 @@ export default function App() {
                 className="mt-1 w-full rounded border border-slate-600 bg-slate-800 px-1.5 py-1 text-xs" placeholder="Fortællepunkter, én pr. linje" />
             </div>
           ))}
-          <button className={toolBtn + " w-full"} onClick={addPhase}>+ Tilføj fase</button>
         </div>
       </div>
 
