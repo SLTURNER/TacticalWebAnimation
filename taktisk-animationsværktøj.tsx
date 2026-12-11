@@ -89,7 +89,7 @@ const DEFAULT_SCENARIO = {
     { id: "t6", type: "maal", label: "MÅLOMRÅDE", x: 680, y: 150, w: 190, h: 95, len: 0, vertical: false }
   ],
   units: [
-    { id: "df", name: "9", kind: "blank", branch: "ingen", size: "none",
+    { id: "df", name: "9", kind: "blank", branch: "inf", size: "none",
       path: [ { ph: 1, f: 0, x: 110, y: 430 }, { ph: 1, f: 10 / 12, x: 230, y: 430 }, { ph: 3, f: 0, x: 258, y: 430 }, { ph: 3, f: 6 / 8, x: 262, y: 395 } ],
       fire: { on: false, ph: 7, f: 0.025, target: null } },
     { id: "h1", name: "1", kind: "grp", branch: "inf", size: "dot1",
@@ -829,14 +829,13 @@ export default function App() {
           <div>
             <div className="mb-1 text-xs font-bold uppercase tracking-wide text-slate-400">Tilføj egne enheder</div>
             <div className="flex flex-wrap gap-1.5">
-              <button className={toolBtn} onClick={() => addUnit("grp")}>+ Signatur (GRP)</button>
-              <button className={toolBtn} onClick={() => addUnit("blank")}>+ (blank)</button>
-              <button className={toolBtn} onClick={() => addUnit("ksn")}>+ KSN</button>
+              <button className={toolBtn} onClick={() => addUnit("grp")}>+ Manøvreenhed</button>
+              <button className={toolBtn} onClick={() => addUnit("ksn")}>+ Kommandostation</button>
             </div>
             <div className="mb-1 mt-3 text-xs font-bold uppercase tracking-wide text-slate-400">Tilføj fjenden</div>
             <div className="flex flex-wrap gap-1.5">
               <button className={toolBtn} onClick={() => addEnemy("soldat")}>+ Fjendtlig soldat</button>
-              <button className={toolBtn} onClick={() => addEnemy("gruppe")}>+ Fjendtlig gruppe (Ø)</button>
+              <button className={toolBtn} onClick={() => addEnemy("gruppe")}>+ Fjendtlig enhed</button>
             </div>
             <div className="mb-1 mt-3 text-xs font-bold uppercase tracking-wide text-slate-400">Tilføj terræn</div>
             <div className="flex flex-wrap gap-1.5">
@@ -865,9 +864,8 @@ export default function App() {
                 <label className="block text-xs text-slate-400">Type
                   <select value={selUnit.kind} onChange={(e) => updateUnit(selUnit.id, { kind: e.target.value })}
                     className="mt-0.5 w-full rounded border border-slate-600 bg-slate-800 px-2 py-1 text-sm text-slate-100">
-                    <option value="grp">Signatur (GRP)</option>
-                    <option value="blank">(blank)</option>
-                    <option value="ksn">KSN (stab)</option>
+                    <option value="grp">Manøvreenhed</option>
+                    <option value="ksn">Kommandostation</option>
                   </select>
                 </label>
                 <label className="block text-xs text-slate-400">Våbenart (symbol i troppetegnet)
@@ -931,14 +929,14 @@ export default function App() {
                 <Num label="x" value={selEnemy.x} onChange={(v) => updateEnemy(selEnemy.id, { x: v })} />
                 <Num label="y" value={selEnemy.y} onChange={(v) => updateEnemy(selEnemy.id, { y: v })} />
                 {selEnemy.kind === "gruppe" && (
-                  <label className="block text-xs text-slate-400">Våbenart (symbol i troppetegnet)
+                  <label className="block text-xs text-slate-400">Enhedstype
                     <select value={selEnemy.branch || "inf"} onChange={(e) => updateEnemy(selEnemy.id, { branch: e.target.value })}
                       className="mt-0.5 w-full rounded border border-slate-600 bg-slate-800 px-2 py-1 text-sm text-slate-100">
                       {BRANCHES.map((b) => <option key={b.v} value={b.v}>{b.label}</option>)}
                     </select>
                   </label>
                 )}
-                <label className="block text-xs text-slate-400">Størrelse (mærke over tegnet)
+                <label className="block text-xs text-slate-400">Størrelse
                   <select value={selEnemy.size || "none"} onChange={(e) => updateEnemy(selEnemy.id, { size: e.target.value })}
                     className="mt-0.5 w-full rounded border border-slate-600 bg-slate-800 px-2 py-1 text-sm text-slate-100">
                     {SIZES.map((s) => <option key={s.v} value={s.v}>{s.label}</option>)}
