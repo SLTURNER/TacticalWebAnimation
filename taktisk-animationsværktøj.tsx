@@ -244,7 +244,7 @@ S.enemies.forEach(function(e){
   if(e.kind==='gruppe'){
     var inner=el('rect',{x:e.x-12.5,y:e.y-12.5,width:25,height:25,fill:'#fee2e2',stroke:'#b91c1c','stroke-width':2,transform:'rotate(45 '+e.x+' '+e.y+')'},g);
     // våbenartssymbol tegnes i sidekoordinater (krydset står roteret 45° i forhold til rammen)
-    drawBranch(g,e.x,e.y,12.5,12.5,e.branch||'inf','#b91c1c');
+    drawBranch(g,e.x,e.y,9,9,e.branch||'inf','#b91c1c');
     drawSize(g,e.size||'o',e.x,e.y-18,'#b91c1c');
   } else {
     el('circle',{cx:e.x,cy:e.y-11,r:4.5,fill:'#b91c1c'},g);
