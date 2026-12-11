@@ -868,13 +868,13 @@ export default function App() {
                     <option value="ksn">Kommandostation</option>
                   </select>
                 </label>
-                <label className="block text-xs text-slate-400">Våbenart (symbol i troppetegnet)
+                <label className="block text-xs text-slate-400">Enhedstype
                   <select value={selUnit.branch || "ingen"} onChange={(e) => updateUnit(selUnit.id, { branch: e.target.value })}
                     className="mt-0.5 w-full rounded border border-slate-600 bg-slate-800 px-2 py-1 text-sm text-slate-100">
                     {BRANCHES.map((b) => <option key={b.v} value={b.v}>{b.label}</option>)}
                   </select>
                 </label>
-                <label className="block text-xs text-slate-400">Størrelse (mærke over tegnet)
+                <label className="block text-xs text-slate-400">Størrelse
                   <select value={selUnit.size || "none"} onChange={(e) => updateUnit(selUnit.id, { size: e.target.value })}
                     className="mt-0.5 w-full rounded border border-slate-600 bg-slate-800 px-2 py-1 text-sm text-slate-100">
                     {SIZES.map((s) => <option key={s.v} value={s.v}>{s.label}</option>)}
