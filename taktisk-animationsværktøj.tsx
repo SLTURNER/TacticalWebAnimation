@@ -237,10 +237,6 @@ S.terrain.forEach(function(it){
   if(it.label){ txt(it.x+(it.w?it.w/2:(it.vertical?0:it.len/2)), it.y-8, it.label, {'font-size':12,'font-weight':700,fill:'#334155','text-anchor':'middle','letter-spacing':1}); }
 });
 
-// ---- ildlinjer (under enhederne) ----
-var fireLines = [];
-S.units.forEach(function(u){ if(u.fire&&u.fire.on&&u.fire.target){ var l=el('line',{stroke:'#f59e0b','stroke-width':2,'stroke-dasharray':'7 5',opacity:0}); fireLines.push({u:u,l:l}); } });
-
 // ---- fjenden ----
 var enemyEls = [];
 S.enemies.forEach(function(e){
@@ -264,6 +260,10 @@ S.units.forEach(function(u){
   var g=el('g',{});
   unitEls.push({u:u,g:g});
 });
+
+// ---- ildlinjer + mundingsglimt (over enhederne) ----
+var fireFx = [];
+S.units.forEach(function(u){ if(u.fire&&u.fire.on&&u.fire.target){ var l=el('line',{stroke:'#fbbf24','stroke-width':2,opacity:0}); var f=el('circle',{r:5,fill:'#fde047',opacity:0}); fireFx.push({u:u,l:l,f:f}); } });
 
 // ---- beskeder (bobler) ----
 var msgEls = [];
@@ -305,15 +305,18 @@ function render(){
   // fjenden
   enemyEls.forEach(function(ee){ ee.g.setAttribute('opacity', t<dieAt(ee.e)?1:0.25); });
   // ild
-  fireLines.forEach(function(fl){
+  fireFx.forEach(function(fl){
     var u=fl.u, e=enemyById(u.fire.target);
-    if(e && t>=fireAt(u) && t<dieAt(e)){
+    var active = e && t>=fireAt(u) && t<dieAt(e) && (((t*8)|0)%2===0);
+    if(active){
       var p=uPos(u,t);
-      fl.l.setAttribute('x1',p.x); fl.l.setAttribute('y1',p.y);
+      fl.l.setAttribute('x1',p.x); fl.l.setAttribute('y1',p.y-8);
       fl.l.setAttribute('x2',e.x); fl.l.setAttribute('y2',e.y);
-      fl.l.setAttribute('stroke-dashoffset', -Math.floor(t*60)%24);
-      fl.l.setAttribute('opacity',1);
-    } else fl.l.setAttribute('opacity',0);
+      fl.l.setAttribute('opacity',0.9);
+      fl.f.setAttribute('cx',p.x+(e.x-p.x)*0.04);
+      fl.f.setAttribute('cy',p.y+(e.y-p.y)*0.04);
+      fl.f.setAttribute('opacity',1);
+    } else { fl.l.setAttribute('opacity',0); fl.f.setAttribute('opacity',0); }
   });
   // beskeder
   msgEls.forEach(function(me){
@@ -599,19 +602,25 @@ function Board({ sc, times, t, sel, setSel, recordWaypoint, moveItem, svgRef }) 
     <svg ref={svgRef} viewBox="0 0 1000 620" className="block w-full rounded-xl bg-[#dfe6d8] shadow-lg"
       onPointerMove={move} onPointerUp={up} onPointerLeave={up}>
       {sc.terrain.map((it) => <TerrainNode key={it.id} it={it} sel={sel && sel.kind === "terrain" && sel.id === it.id} onDown={down} />)}
+      {sc.enemies.map((e) => <EnemyNode key={e.id} e={e} alive={t < dieAt(times, e)} sel={sel && sel.kind === "enemy" && sel.id === e.id} onDown={down} />)}
+      {sc.units.map((u) => {
+        const p = uPos(u, times, t);
+        return <UnitNode key={u.id} u={u} p={p} sel={sel && sel.kind === "unit" && sel.id === u.id} onDown={down} />;
+      })}
       {sc.units.map((u) => {
         if (!u.fire.on || !u.fire.target) return null;
         const e = sc.enemies.find((x) => x.id === u.fire.target);
         if (!e) return null;
         const fs = fireAt(times, u), da = dieAt(times, e);
         if (t < fs || t >= da) return null;
+        if (((t * 8) | 0) % 2 !== 0) return null;
         const p = uPos(u, times, t);
-        return <line key={u.id} x1={p.x} y1={p.y} x2={e.x} y2={e.y} stroke="#f59e0b" strokeWidth="2" strokeDasharray="7 5" strokeDashoffset={-Math.floor(t * 60) % 24} pointerEvents="none" />;
-      })}
-      {sc.enemies.map((e) => <EnemyNode key={e.id} e={e} alive={t < dieAt(times, e)} sel={sel && sel.kind === "enemy" && sel.id === e.id} onDown={down} />)}
-      {sc.units.map((u) => {
-        const p = uPos(u, times, t);
-        return <UnitNode key={u.id} u={u} p={p} sel={sel && sel.kind === "unit" && sel.id === u.id} onDown={down} />;
+        return (
+          <g key={u.id} pointerEvents="none">
+            <line x1={p.x} y1={p.y - 8} x2={e.x} y2={e.y} stroke="#fbbf24" strokeWidth="2" opacity="0.9" />
+            <circle cx={p.x + (e.x - p.x) * 0.04} cy={p.y + (e.y - p.y) * 0.04} r="5" fill="#fde047" />
+          </g>
+        );
       })}
       {sc.messages.map((m) => {
         const u = sc.units.find((x) => x.id === m.unitId);
