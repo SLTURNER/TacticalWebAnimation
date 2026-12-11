@@ -249,7 +249,6 @@ S.enemies.forEach(function(e){
   } else {
     el('circle',{cx:e.x,cy:e.y-11,r:4.5,fill:'#b91c1c'},g);
     el('rect',{x:e.x-5,y:e.y-7,width:10,height:13,rx:3,fill:'#b91c1c'},g);
-    drawSize(g,e.size||'none',e.x,e.y-16,'#b91c1c');
   }
   enemyEls.push({e:e,g:g});
 });
@@ -786,7 +785,7 @@ export default function App() {
     const blob = new Blob([JSON.stringify(sc, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = "taktisk-scenario.json";
+    a.download = "taktisk-scenarie.json";
     a.click();
   }
   function loadJson(file) {
@@ -825,8 +824,8 @@ export default function App() {
           className="w-72 rounded border border-slate-600 bg-slate-800 px-2 py-1 text-sm" />
         <div className="ml-auto flex gap-2">
           <button className={addBtn} onClick={() => { if (window.confirm("Nulstil scenariet? Alt indhold slettes.")) { setSc(EMPTY_SCENARIO); setSel(null); setT(0); setPlaying(false); } }}>Nulstil</button>
-          <button className={addBtn} onClick={() => fileRef.current.click()}>Hent scenario (.json)</button>
-          <button className={addBtn} onClick={downloadJson}>Gem scenario</button>
+          <button className={addBtn} onClick={() => fileRef.current.click()}>Hent scenarie (.json)</button>
+          <button className={addBtn} onClick={downloadJson}>Gem scenarie</button>
           <button className="rounded bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-blue-500" onClick={() => setExportOpen(true)}>Eksportér hjemmeside</button>
         </div>
         <input ref={fileRef} type="file" accept=".json" className="hidden" onChange={(e) => e.target.files[0] && loadJson(e.target.files[0])} />
