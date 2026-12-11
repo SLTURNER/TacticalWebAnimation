@@ -162,6 +162,7 @@ const SIZES = [
 function normalizeScenario(sc) {
   return {
     ...sc,
+    phases: Array.isArray(sc.phases) && sc.phases.length ? sc.phases : [ { id: 1, title: "Trin 1", dur: 10, points: [] } ],
     units: (sc.units || []).map((u) => ({
       ...u,
       kind: u.kind === "hq" ? "blank" : (u.kind || "grp"),
@@ -1014,12 +1015,14 @@ export default function App() {
             ))}
           </div>
 
-          <div className="mt-3 rounded-lg border border-slate-700 bg-slate-800/60 p-3">
-            <div className="text-sm font-bold text-sky-300">{times[curPhase].title}</div>
-            <ul className="mt-1 list-disc pl-5 text-sm text-slate-300">
-              {(times[curPhase].points || []).map((pt, i) => <li key={i} className="mb-0.5">{pt}</li>)}
-            </ul>
-          </div>
+          {times[curPhase] && (
+            <div className="mt-3 rounded-lg border border-slate-700 bg-slate-800/60 p-3">
+              <div className="text-sm font-bold text-sky-300">{times[curPhase].title}</div>
+              <ul className="mt-1 list-disc pl-5 text-sm text-slate-300">
+                {(times[curPhase].points || []).map((pt, i) => <li key={i} className="mb-0.5">{pt}</li>)}
+              </ul>
+            </div>
+          )}
 
           {/* Beskedsliste */}
           <div className="mt-3 rounded-lg border border-slate-700 bg-slate-800/60 p-3">
