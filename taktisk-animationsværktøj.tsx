@@ -554,7 +554,6 @@ function EnemyNode({ e, alive, sel, onDown }) {
         <g>
           <ellipse cx={e.x} cy={e.y - 11} rx="4.5" ry="4.5" fill={sel ? "#f59e0b" : "#b91c1c"} />
           <rect x={e.x - 5} y={e.y - 7} width="10" height="13" rx="3" fill={sel ? "#f59e0b" : "#b91c1c"} />
-          <SizeMark kind={e.size || "none"} x={e.x} yTop={e.y - 16} color="#b91c1c" />
         </g>
       )}
     </g>
@@ -949,13 +948,13 @@ export default function App() {
                       {BRANCHES.map((b) => <option key={b.v} value={b.v}>{b.label}</option>)}
                     </select>
                   </label>
+                  <label className="block text-xs text-slate-400">Størrelse
+                    <select value={selEnemy.size || "none"} onChange={(e) => updateEnemy(selEnemy.id, { size: e.target.value })}
+                      className="mt-0.5 w-full rounded border border-slate-600 bg-slate-800 px-2 py-1 text-sm text-slate-100">
+                      {SIZES.map((s) => <option key={s.v} value={s.v}>{s.label}</option>)}
+                    </select>
+                  </label>
                 )}
-                <label className="block text-xs text-slate-400">Størrelse
-                  <select value={selEnemy.size || "none"} onChange={(e) => updateEnemy(selEnemy.id, { size: e.target.value })}
-                    className="mt-0.5 w-full rounded border border-slate-600 bg-slate-800 px-2 py-1 text-sm text-slate-100">
-                    {SIZES.map((s) => <option key={s.v} value={s.v}>{s.label}</option>)}
-                  </select>
-                </label>
                 <PhaseSelect label="Slås ned i trin" value={selEnemy.die.ph} phases={sc.phases} onChange={(v) => updateEnemy(selEnemy.id, { die: { ...selEnemy.die, ph: v } })} />
                 <Num label="Andel inde i trinnet (0-1)" step={0.01} min={0} max={1} value={selEnemy.die.f} onChange={(v) => updateEnemy(selEnemy.id, { die: { ...selEnemy.die, f: v } })} />
                 <button className="w-full rounded bg-red-600/80 px-2 py-1 text-xs hover:bg-red-600" onClick={delSelected}>Slet</button>
