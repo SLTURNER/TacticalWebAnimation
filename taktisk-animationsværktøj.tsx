@@ -403,7 +403,16 @@ function buildHtml(sc) {
 <body>
 <header><h1>Taktisk animation</h1></header>
 <div class="narration"><div class="card"><h2 id="narTitle"></h2><ul id="narList"></ul></div></div>
-<div class="stage-wrap"><svg id="stage" viewBox="0 0 1000 620"></svg></div>
+<div class="stage-wrap">
+  <svg id="stage" viewBox="0 0 1000 620"> 
+  <!-- nordpil -->
+    <g transform="translate(940,500)">
+      <line x1="0" y1="20" x2="0" y2="-14" stroke="#334155" stroke-width="2.5"/>
+      <path d="M 0 -22 L -6 -8 L 6 -8 Z" fill="#334155"/>
+      <text x="-4" y="38" font-size="13" fill="#334155">N</text>
+    </g>
+  </svg>
+</div>
 <div class="controls">
   <button id="playBtn" class="primary">&#9654; Pause</button>
   <button id="speedBtn">Hastighed: 1x</button>
