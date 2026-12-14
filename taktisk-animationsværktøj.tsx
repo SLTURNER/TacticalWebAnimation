@@ -658,7 +658,7 @@ function Board({ sc, times, t, sel, setSel, recordWaypoint, moveItem, svgRef }) 
         const p = uPos(u, times, t);
         return <Bubble key={m.id} x={p.x} y={p.y} text={m.text} />;
       })}
-      <!-- nordpil -->
+      //Nordpil
       <g transform="translate(940,500)">
         <line x1="0" y1="20" x2="0" y2="-14" stroke="#334155" stroke-width="2.5"/>
         <path d="M 0 -22 L -6 -8 L 6 -8 Z" fill="#334155"/>
