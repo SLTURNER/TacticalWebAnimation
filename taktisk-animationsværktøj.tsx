@@ -658,7 +658,12 @@ function Board({ sc, times, t, sel, setSel, recordWaypoint, moveItem, svgRef }) 
         const p = uPos(u, times, t);
         return <Bubble key={m.id} x={p.x} y={p.y} text={m.text} />;
       })}
-      <text x="16" y="600" fontSize="11" fill="#64748b" pointerEvents="none">Trin {curPhase + 1} af {times.length} – træk enheder for at optage positioner ved den viste tid</text>
+      <!-- nordpil -->
+      <g transform="translate(940,500)">
+        <line x1="0" y1="20" x2="0" y2="-14" stroke="#334155" stroke-width="2.5"/>
+        <path d="M 0 -22 L -6 -8 L 6 -8 Z" fill="#334155"/>
+        <text x="-4" y="38" font-size="13" fill="#334155">N</text>
+      </g>
     </svg>
   );
 }
