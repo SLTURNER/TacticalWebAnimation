@@ -362,30 +362,32 @@ function buildHtml(sc) {
   :root { font-family: Inter, system-ui, sans-serif; }
   * { box-sizing: border-box; }
   body { margin: 0; background: #0f172a; color: #e2e8f0; display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
-  header { width: 100%; max-width: 1060px; padding: 18px 20px 6px; }
+  header { width: 100%; max-width: 1060px; padding: 4px 20px 2px; }
   header h1 { margin: 0; font-size: 20px; letter-spacing: .5px; }
-  .stage-wrap { width: 100%; max-width: 1060px; padding: 10px 20px; }
+  .narration { width: 100%; max-width: 1060px; padding: 4px 20px; }
+  .narration .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px 20px; }
+  .narration h2 { margin: 0 0 8px; font-size: 16px; color: #93c5fd; }
+  .narration ul { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.6; color: #cbd5e1; }
+  .narration li { margin-bottom: 4px; }
+  .stage-wrap { width: 100%; max-width: 1060px; padding: 4px 20px; }
   svg#stage { width: 100%; height: auto; display: block; background: #dfe6d8; border-radius: 10px; box-shadow: 0 4px 24px rgba(0,0,0,.4); }
-  .controls { width: 100%; max-width: 1060px; padding: 8px 20px 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .controls { width: 100%; max-width: 1060px; padding: 2px 20px 4px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
   button { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; border-radius: 8px; padding: 9px 16px; font-size: 14px; cursor: pointer; }
   button:hover { background: #334155; }
   button.primary { background: #2563eb; border-color: #2563eb; }
   #phaseBar { flex: 1; min-width: 220px; height: 8px; background: #1e293b; border-radius: 4px; cursor: pointer; position: relative; }
   #phaseFill { height: 100%; width: 0%; background: #2563eb; border-radius: 4px; }
   #timeLabel { font-size: 12px; color: #94a3b8; min-width: 44px; text-align: right; }
+  #playBtn { background: #f4320b; border-color: #c82909; }
   .phases { width: 100%; max-width: 1060px; padding: 6px 20px; display: flex; gap: 8px; flex-wrap: wrap; }
   .phases button { font-size: 13px; padding: 7px 12px; }
   .phases button.active { background: #2563eb; border-color: #2563eb; }
   .phases button.done { border-color: #16a34a; color: #86efac; }
-  .narration { width: 100%; max-width: 1060px; padding: 8px 20px 24px; }
-  .narration .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px 20px; }
-  .narration h2 { margin: 0 0 8px; font-size: 16px; color: #93c5fd; }
-  .narration ul { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.6; color: #cbd5e1; }
-  .narration li { margin-bottom: 4px; }
 </style>
 </head>
 <body>
 <header><h1>Taktisk animation</h1></header>
+<div class="narration"><div class="card"><h2 id="narTitle"></h2><ul id="narList"></ul></div></div>
 <div class="stage-wrap"><svg id="stage" viewBox="0 0 1000 620"></svg></div>
 <div class="controls">
   <button id="playBtn" class="primary">&#9654; Pause</button>
