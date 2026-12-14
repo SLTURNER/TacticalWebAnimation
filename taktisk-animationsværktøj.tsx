@@ -230,9 +230,9 @@ function enemyById(id){ for(var i=0;i<S.enemies.length;i++){ if(S.enemies[i].id=
 
 // ---- terræn ----
 S.terrain.forEach(function(it){
-  if(it.type==='bakke'){ el('ellipse',{cx:it.x+it.w/2,cy:it.y+it.h/2,rx:it.w/2,ry:it.h/2,fill:'#c2d1b0',stroke:'#8aa37e','stroke-width':1}); }
-  if(it.type==='aabent'){ el('rect',{x:it.x,y:it.y,width:it.w,height:it.h,fill:'#f2e8c9',stroke:'#d8c99a','stroke-width':1,rx:6}); }
-  if(it.type==='bygning'){ el('rect',{x:it.x,y:it.y,width:it.w,height:it.h,fill:'#c8c2b4',stroke:'#6b7280','stroke-width':1,rx:0}); }
+  if(it.type==='bakke'){ el('ellipse',{cx:it.x+it.w/2,cy:it.y+it.h/2,rx:it.w/2,ry:it.h/2,fill:'#c2d1b0',stroke:'#8aa37e','stroke-width':0.5}); }
+  if(it.type==='aabent'){ el('rect',{x:it.x,y:it.y,width:it.w,height:it.h,fill:'#f2e8c9',stroke:'#d8c99a','stroke-width':0.5,rx:6}); }
+  if(it.type==='bygning'){ el('rect',{x:it.x,y:it.y,width:it.w,height:it.h,fill:'#c8c2b4',stroke:'#6b7280','stroke-width':0.5,rx:0}); }
   if(it.type==='hegn'){ var x2=it.vertical?it.x:it.x+it.len, y2=it.vertical?it.y+it.len:it.y; el('line',{x1:it.x,y1:it.y,x2:x2,y2:y2,stroke:'#78716c','stroke-width':3}); var n=Math.floor(it.len/25); for(var i=0;i<=n;i++){ var px=it.x+(x2-it.x)*(i/n), py=it.y+(y2-it.y)*(i/n); el('line',{x1:px-4,y1:py-4,x2:px+4,y2:py+4,stroke:'#78716c','stroke-width':2}); el('line',{x1:px-4,y1:py+4,x2:px+4,y2:py-4,stroke:'#78716c','stroke-width':2}); } }
   if(it.type==='levendeHegn'){ var x2=it.vertical?it.x:it.x+it.len, y2=it.vertical?it.y+it.len:it.y; var n=Math.floor(it.len/22); for(var i=0;i<=n;i++){ var px=it.x+(x2-it.x)*(i/n), py=it.y+(y2-it.y)*(i/n); el('circle',{cx:px,cy:py,r:11,fill:'#5f8f5a'}); el('circle',{cx:px-3,cy:py-3,r:5,fill:'#74a86e'}); } }
   if(it.type==='maal'){ el('ellipse',{cx:it.x+it.w/2,cy:it.y+it.h/2,rx:it.w/2,ry:it.h/2,fill:'none',stroke:'#dc2626','stroke-width':2,'stroke-dasharray':'8 6'}); }
@@ -455,9 +455,9 @@ function TerrainNode({ it, sel, onDown }) {
   const s = sel ? { stroke: "#f59e0b", strokeWidth: 3 } : null;
   return (
     <g onPointerDown={(e) => onDown(e, "terrain", it.id)} style={{ cursor: "grab" }}>
-      {it.type === "bakke" && <ellipse cx={it.x + it.w / 2} cy={it.y + it.h / 2} rx={it.w / 2} ry={it.h / 2} fill="#c2d1b0" stroke={s ? "#f59e0b" : "#8aa37e"} strokeWidth={s ? 3 : 2} />}
-      {it.type === "aabent" && <rect x={it.x} y={it.y} width={it.w} height={it.h} rx={6} fill="#f2e8c9" stroke={s ? "#f59e0b" : "#d8c99a"} strokeWidth={s ? 3 : 1.5} />}
-      {it.type === "bygning" && <rect x={it.x} y={it.y} width={it.w} height={it.h} rx={2} fill="#c8c2b4" stroke={s ? "#f59e0b" : "#6b7280"} strokeWidth={s ? 3 : 2} />}
+      {it.type === "bakke" && <ellipse cx={it.x + it.w / 2} cy={it.y + it.h / 2} rx={it.w / 2} ry={it.h / 2} fill="#c2d1b0" stroke={s ? "#f59e0b" : "#8aa37e"} strokeWidth={s ? 3 : 0.5} />}
+      {it.type === "aabent" && <rect x={it.x} y={it.y} width={it.w} height={it.h} rx={6} fill="#f2e8c9" stroke={s ? "#f59e0b" : "#d8c99a"} strokeWidth={s ? 3 : 0.5} />}
+      {it.type === "bygning" && <rect x={it.x} y={it.y} width={it.w} height={it.h} rx={0} fill="#c8c2b4" stroke={s ? "#f59e0b" : "#6b7280"} strokeWidth={s ? 3 : 0.5} />}
       {it.type === "hegn" && (() => {
         const x2 = it.vertical ? it.x : it.x + it.len, y2 = it.vertical ? it.y + it.len : it.y;
         const n = Math.floor(it.len / 25);
