@@ -182,7 +182,9 @@ function normalizeScenario(sc) {
 // =====================================================================
 
 const PLAYER_JS = `
-var S = S_DATA;
+var S = JSON.parse(document.getElementById('scenario-data').textContent);
+document.title = S.title;
+var h1el = document.querySelector('header h1'); if (h1el) h1el.textContent = S.title;
 var stage = document.getElementById('stage');
 var TIMES = (function(){ var a=0,o=[]; for(var i=0;i<S.phases.length;i++){ o.push({title:S.phases[i].title,start:a,end:a+S.phases[i].dur,points:S.phases[i].points}); a+=S.phases[i].dur; } return o; })();
 var TOTAL = TIMES[TIMES.length-1].end;
@@ -349,14 +351,13 @@ requestAnimationFrame(loop);
 `;
 
 function buildHtml(sc) {
-  const json = JSON.stringify(sc);
-  const player = PLAYER_JS.replace("S_DATA", json);
+  const json = JSON.stringify(sc).replace(/<\//g, "<\\/");
   return `<!doctype html>
 <html lang="da">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>${sc.title}</title>
+<title>Taktisk animation</title>
 <style>
   :root { font-family: Inter, system-ui, sans-serif; }
   * { box-sizing: border-box; }
@@ -384,7 +385,7 @@ function buildHtml(sc) {
 </style>
 </head>
 <body>
-<header><h1>${sc.title}</h1></header>
+<header><h1>Taktisk animation</h1></header>
 <div class="stage-wrap"><svg id="stage" viewBox="0 0 1000 620"></svg></div>
 <div class="controls">
   <button id="playBtn" class="primary">&#9654; Pause</button>
@@ -394,8 +395,11 @@ function buildHtml(sc) {
 </div>
 <div class="phases" id="phaseBtns"></div>
 <div class="narration"><div class="card"><h2 id="narTitle"></h2><ul id="narList"></ul></div></div>
+<script type="application/json" id="scenario-data">
+${json}
+</script>
 <script>
-${player}
+${PLAYER_JS}
 </script>
 </body>
 </html>`;
@@ -790,7 +794,23 @@ export default function App() {
   }
   function loadJson(file) {
     const r = new FileReader();
-    r.onload = () => { try { setSc(normalizeScenario(JSON.parse(r.result))); setSel(null); setT(0); } catch (e) { alert("Kunne ikke læse filen: " + e.message); } };
+    r.onload = () => {
+      try {
+        const text = String(r.result);
+        const trimmed = text.trim();
+        let obj;
+        if (trimmed.startsWith("<")) {
+          const m = text.match(/<script[^>]*id=["']scenario-data["'][^>]*>([\s\S]*?)<\/script>/i);
+          if (!m) throw new Error("fandt ikke scenarie-data i HTML-filen");
+          obj = JSON.parse(m[1]);
+        } else {
+          obj = JSON.parse(trimmed);
+        }
+        setSc(normalizeScenario(obj));
+        setSel(null);
+        setT(0);
+      } catch (e) { alert("Kunne ikke læse filen: " + e.message); }
+    };
     r.readAsText(file);
   }
   function downloadHtml() {
@@ -824,11 +844,11 @@ export default function App() {
           className="w-72 rounded border border-slate-600 bg-slate-800 px-2 py-1 text-sm" />
         <div className="ml-auto flex gap-2">
           <button className={addBtn} onClick={() => { if (window.confirm("Nulstil scenariet? Alt indhold slettes.")) { setSc(EMPTY_SCENARIO); setSel(null); setT(0); setPlaying(false); } }}>Nulstil</button>
-          <button className={addBtn} onClick={() => fileRef.current.click()}>Hent scenarie (.json)</button>
+          <button className={addBtn} onClick={() => fileRef.current.click()}>Hent scenarie (.json/.html)</button>
           <button className={addBtn} onClick={downloadJson}>Gem scenarie</button>
           <button className="rounded bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-blue-500" onClick={() => setExportOpen(true)}>Eksportér hjemmeside</button>
         </div>
-        <input ref={fileRef} type="file" accept=".json" className="hidden" onChange={(e) => e.target.files[0] && loadJson(e.target.files[0])} />
+        <input ref={fileRef} type="file" accept=".json,.html" className="hidden" onChange={(e) => e.target.files[0] && loadJson(e.target.files[0])} />
       </div>
 
       <div className="flex flex-wrap">
