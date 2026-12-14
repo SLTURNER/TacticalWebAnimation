@@ -1062,7 +1062,7 @@ export default function App() {
           <Board sc={sc} times={times} t={t} sel={sel} setSel={setSel} recordWaypoint={recordWaypoint} moveItem={moveItem} svgRef={svgRef} />
 
           <div className="mt-2 flex flex-wrap items-center gap-2">
-            <button className="rounded bg-blue-600 px-4 py-1.5 text-sm font-semibold hover:bg-blue-500" onClick={() => { if (t >= total) setT(0); setPlaying(!playing); }}>
+            <button className="rounded bg-red-600 px-4 py-1.5 text-sm font-semibold hover:bg-red-500" onClick={() => { if (t >= total) setT(0); setPlaying(!playing); }}>
               {playing ? "⏸ Pause" : "▶ Afspil"}
             </button>
             <button className={addBtn} onClick={() => setSpeed(speed === 1 ? 1.5 : speed === 1.5 ? 2 : speed === 2 ? 0.5 : 1)}>Hastighed: {speed}x</button>
