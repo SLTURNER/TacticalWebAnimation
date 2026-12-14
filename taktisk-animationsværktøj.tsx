@@ -627,7 +627,7 @@ function Board({ sc, times, t, sel, setSel, recordWaypoint, moveItem, svgRef }) 
   const curPhase = times.filter((p) => t >= p.start).length - 1;
 
   return (
-    <svg ref={svgRef} viewBox="0 0 1000 620" className="block w-full rounded-xl bg-[#dfe6d8] shadow-lg"
+    <><svg ref={svgRef} viewBox="0 0 1000 620" className="block w-full rounded-xl bg-[#dfe6d8] shadow-lg"
       onPointerMove={move} onPointerUp={up} onPointerLeave={up}>
       {sc.terrain.map((it) => <TerrainNode key={it.id} it={it} sel={sel && sel.kind === "terrain" && sel.id === it.id} onDown={down} />)}
       {sc.enemies.map((e) => <EnemyNode key={e.id} e={e} alive={t < dieAt(times, e)} sel={sel && sel.kind === "enemy" && sel.id === e.id} onDown={down} />)}
@@ -664,7 +664,7 @@ function Board({ sc, times, t, sel, setSel, recordWaypoint, moveItem, svgRef }) 
         <path d="M 0 -22 L -6 -8 L 6 -8 Z" fill="#334155"/>
         <text x="-4" y="38" font-size="13" fill="#334155">N</text>
       </g>
-    </svg>
+    </svg></>
   );
 }
 
