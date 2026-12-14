@@ -406,7 +406,7 @@ function buildHtml(sc) {
 <div class="stage-wrap">
   <svg id="stage" viewBox="0 0 1000 620"> 
   <!-- nordpil -->
-    <g transform="translate(940,500)">
+    <g transform="translate(940,550)">
       <line x1="0" y1="20" x2="0" y2="-14" stroke="#334155" stroke-width="2.5"/>
       <path d="M 0 -22 L -6 -8 L 6 -8 Z" fill="#334155"/>
       <text x="-4" y="38" font-size="13" fill="#334155">N</text>
@@ -659,7 +659,7 @@ function Board({ sc, times, t, sel, setSel, recordWaypoint, moveItem, svgRef }) 
         return <Bubble key={m.id} x={p.x} y={p.y} text={m.text} />;
       })}
       //Nordpil
-      <g transform="translate(940,500)">
+      <g transform="translate(940,550)">
         <line x1="0" y1="20" x2="0" y2="-14" stroke="#334155" stroke-width="2.5"/>
         <path d="M 0 -22 L -6 -8 L 6 -8 Z" fill="#334155"/>
         <text x="-4" y="38" font-size="13" fill="#334155">N</text>
