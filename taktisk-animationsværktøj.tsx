@@ -284,12 +284,27 @@ var SPEEDS=[1,1.5,2,0.5], speedIx=0;
 document.getElementById('speedBtn').onclick=function(){ speedIx=(speedIx+1)%SPEEDS.length; this.textContent='Hastighed: '+SPEEDS[speedIx]+'x'; };
 TIMES.forEach(function(p,i){
   var b=document.createElement('button'); b.textContent='Trin '+(i+1);
-  b.onclick=function(){ t=p.start; playing=true; };
+  b.onclick=function(){ t=p.start; playing=true; playBtn.textContent="⏸ Pause"; };
   phaseBtns.appendChild(b);
   p.btn=b;
 });
 phaseBar.onclick=function(ev){ var r=phaseBar.getBoundingClientRect(); t=clamp((ev.clientX-r.left)/r.width,0,1)*TOTAL; };
-playBtn.onclick=function(){ if(t>=TOTAL) t=0; playing=!playing; };
+playBtn.onclick=function(){ 
+  if(t>=TOTAL) {
+    t=0; 
+    playing=!playing; 
+  }
+  else {
+    playing = playing ? false : true;
+  }
+  if (!playing) {
+    playBtn.textContent="▶ Fortsæt";
+  }
+  else {
+    playBtn.textContent="⏸ Pause";
+  }
+
+};
 
 var t=0, playing=true, last=performance.now(), curPhase=-1;
 function render(){
