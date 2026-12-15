@@ -292,7 +292,7 @@ phaseBar.onclick=function(ev){ var r=phaseBar.getBoundingClientRect(); t=clamp((
 playBtn.onclick=function(){ 
   if(t>=TOTAL) {
     t=0; 
-    playing=false; 
+    playing=true; 
   }
   else {
     playing = playing ? false : true;
