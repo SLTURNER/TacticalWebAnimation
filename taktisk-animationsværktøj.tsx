@@ -292,7 +292,7 @@ phaseBar.onclick=function(ev){ var r=phaseBar.getBoundingClientRect(); t=clamp((
 playBtn.onclick=function(){ 
   if(t>=TOTAL) {
     t=0; 
-    playing=!playing; 
+    playing=false; 
   }
   else {
     playing = playing ? false : true;
@@ -358,7 +358,7 @@ function render(){
 function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
 function loop(now){
   var dt=(now-last)/1000; last=now;
-  if(playing){ t+=dt*SPEEDS[speedIx]; if(t>=TOTAL){ t=TOTAL; playing=false; } }
+  if(playing){ t+=dt*SPEEDS[speedIx]; if(t>=TOTAL){ t=TOTAL; playing=false; playBtn.textContent="▶ Fortsæt"; } }
   render();
   requestAnimationFrame(loop);
 }
@@ -414,7 +414,7 @@ function buildHtml(sc) {
   </svg>
 </div>
 <div class="controls">
-  <button id="playBtn" class="primary">&#9654; Pause</button>
+  <button id="playBtn" class="primary">⏸ Pause</button>
   <button id="speedBtn">Hastighed: 1x</button>
   <div id="phaseBar"><div id="phaseFill"></div></div>
   <div id="timeLabel">0:0</div>
