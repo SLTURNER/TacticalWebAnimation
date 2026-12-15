@@ -420,7 +420,6 @@ function buildHtml(sc) {
   <div id="timeLabel">0:0</div>
 </div>
 <div class="phases" id="phaseBtns"></div>
-<div class="narration"><div class="card"><h2 id="narTitle"></h2><ul id="narList"></ul></div></div>
 <script type="application/json" id="scenario-data">
 ${json}
 </script>
