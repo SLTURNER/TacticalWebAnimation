@@ -353,7 +353,7 @@ function render(){
     (TIMES[pi].points||[]).forEach(function(pt){ var li=document.createElement('li'); li.textContent=pt; narList.appendChild(li); });
   }
   phaseFill.setAttribute('width',(t/TOTAL*100)+'%');
-  timeLabel.textContent=Math.floor(t)+':'+('0'+Math.floor((t%1)*10)).slice(-1);
+  timeLabel.textContent=Math.floor(t)+':'+('0'+Math.floor((t%1)*10)).slice(-1)+' '+'/'+' '+TOTAL;
 }
 function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
 function loop(now){
@@ -417,7 +417,7 @@ function buildHtml(sc) {
   <button id="playBtn" class="primary">⏸ Pause</button>
   <button id="speedBtn">Hastighed: 1x</button>
   <div id="phaseBar"><div id="phaseFill"></div></div>
-  <div id="timeLabel">0:0</div>
+  <div id="timeLabel">0.0 / 00</div>
 </div>
 <div class="phases" id="phaseBtns"></div>
 <script type="application/json" id="scenario-data">
