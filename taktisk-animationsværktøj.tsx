@@ -270,8 +270,8 @@ S.units.forEach(function(u){ if(u.fire&&u.fire.on&&u.fire.target){ var l=el('lin
 var msgEls = [];
 S.messages.forEach(function(m){
   var g=el('g',{opacity:0});
-  var r=el('rect',{height:24,rx:10,fill:'#ffffff',stroke:'#94a3b8','stroke-width':1.5},g);
-  var tEl=txt(0,0,m.text,{'font-size':12.5,'font-weight':600,fill:'#1e293b','text-anchor':'middle'},g);
+  var r=el('rect',{height:30,rx:10,fill:'#ffffff',stroke:'#94a3b8','stroke-width':1.5},g);
+  var tEl=txt(0,0,m.text,{'font-size':15,'font-weight':600,fill:'#1e293b','text-anchor':'middle', 'alignment-baseline':'middle'},g);
   msgEls.push({m:m,g:g,r:r,t:tEl});
 });
 
@@ -338,7 +338,7 @@ function render(){
   msgEls.forEach(function(me){
     var u=unitById(me.m.unitId), start=PH(me.m.ph).start+me.m.off;
     if(u && t>=start && t<start+me.m.dur){
-      var p=uPos(u,t), w=me.m.text.length*6.2+18;
+      var p=uPos(u,t), w=me.m.text.length*6.2+56;
       me.g.setAttribute('opacity',1);
       me.r.setAttribute('x',p.x-w/2); me.r.setAttribute('y',p.y-56); me.r.setAttribute('width',w);
       me.t.setAttribute('x',p.x); me.t.setAttribute('y',p.y-40);
