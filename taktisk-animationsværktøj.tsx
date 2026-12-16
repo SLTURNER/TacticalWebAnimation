@@ -338,7 +338,7 @@ function render(){
   msgEls.forEach(function(me){
     var u=unitById(me.m.unitId), start=PH(me.m.ph).start+me.m.off;
     if(u && t>=start && t<start+me.m.dur){
-      var p=uPos(u,t), w=me.m.text.length*6.2+56;
+      var p=uPos(u,t), w=me.m.text.length*8+5;
       me.g.setAttribute('opacity',1);
       me.r.setAttribute('x',p.x-w/2); me.r.setAttribute('y',p.y-56); me.r.setAttribute('width',w);
       me.t.setAttribute('x',p.x); me.t.setAttribute('y',p.y-40);
