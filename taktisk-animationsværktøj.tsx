@@ -338,7 +338,7 @@ function buildHtml(sc) {
 </div>
 <div class="controls">
   <button id="playBtn" class="primary">⏸ Pause</button>
-  <button id="speedBtn">Hastighed: 1x</button>
+  <button id="speedBtn">⏱ 1x</button>
   <div id="phaseBar"><div id="phaseFill"></div></div>
   <div id="timeLabel">0.0 / 00</div>
 </div>
@@ -987,7 +987,7 @@ export default function App() {
             <button className="rounded bg-red-600 px-4 py-1.5 text-sm font-semibold hover:bg-red-500" onClick={() => { if (t >= total) setT(0); setPlaying(!playing); }}>
               {playing ? "⏸ Pause" : "▶ Afspil"}
             </button>
-            <button className={addBtn} onClick={() => setSpeed(speed === 1 ? 1.5 : speed === 1.5 ? 2 : speed === 2 ? 0.5 : 1)}>Hastighed: {speed}x</button>
+            <button className={addBtn} onClick={() => setSpeed(speed === 1 ? 1.5 : speed === 1.5 ? 2 : speed === 2 ? 0.5 : 1)}>⏱  {speed}x</button>
             <input type="range" min={0} max={total} step={0.05} value={t} onChange={(e) => { setPlaying(false); setT(parseFloat(e.target.value)); }} className="min-w-40 flex-1 accent-blue-500" />
             <span className="text-xs text-slate-400">{t.toFixed(1)} s / {total.toFixed(0)} s</span>
           </div>
